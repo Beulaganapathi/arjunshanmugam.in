@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>அர்ஜுன்ராச் - கவிதைகள்</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #FFF9E6; color: #3B2F1E; font-family: 'Noto Serif Tamil', 'Latha', serif; line-height: 1.9; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 48px 20px 64px; }
+  header { text-align: center; margin-bottom: 56px; border-bottom: 1px solid #E3D6B0; padding-bottom: 28px; }
+  header h1 { font-size: 2.4rem; font-weight: 600; margin: 0 0 8px; }
+  header p { margin: 0; font-size: 0.95rem; color: #7A6A4E; }
+  nav { margin-top: 16px; }
+  nav a { color: #3B2F1E; margin: 0 12px; font-size: 0.95rem; text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  .poem { margin-bottom: 64px; text-align: center; }
+  .poem time { display: block; font-size: 0.85rem; color: #9A8A6A; margin-bottom: 10px; }
+  .poem h2 { font-size: 1.5rem; font-weight: 600; margin: 0 0 22px; }
+  .poem .body { font-size: 1.08rem; line-height: 2.1; white-space: pre-line; }
+  .poem::after { content: ""; display: block; width: 40px; height: 1px; background: #E3D6B0; margin: 48px auto 0; }
+  footer { text-align: center; font-size: 0.85rem; color: #9A8A6A; margin-top: 40px; }
+  @media (max-width: 480px) {
+    header h1 { font-size: 2rem; }
+    .poem .body { font-size: 1rem; }
+    .wrap { padding: 32px 16px 48px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>அர்ஜுன்ராச்</h1>
+    <p>கவிதைகள்</p>
+    <nav>
+      <a href="index.html">முகப்பு</a>
+      <a href="about.html">அறிமுகம்</a>
+    </nav>
+  </header>
+
+  <main id="poems"></main>
+
+  <footer>&copy; அர்ஜுன்ராச்</footer>
+</div>
+
+<script>
+  // புதுக் கவிதைகள் poems.json-ல் மேலே சேர்க்கப்படும்
+  fetch('poems.json')
+    .then(r => r.json())
+    .then(poems => {
+      const main = document.getElementById('poems');
+      poems.forEach(p => {
+        const art = document.createElement('article');
+        art.className = 'poem';
+        art.innerHTML =
+          '<time></time><h2></h2><div class="body"></div>';
+        art.querySelector('time').textContent = p.date;
+        art.querySelector('h2').textContent = p.title;
+        art.querySelector('.body').textContent = p.body;
+        main.appendChild(art);
+      });
+    });
+</script>
+</body>
+</html>
