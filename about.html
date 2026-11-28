@@ -23,12 +23,15 @@
     .wrap { padding: 32px 16px 48px; }
     .photo { width: 150px; height: 150px; }
   }
+  .name-title { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 0 0 8px; }
+  .name-title .l { width: 56px; height: 56px; border-radius: 50%; border: 2px solid #B5603E; color: #8A4B2E; display: inline-flex; align-items: center; justify-content: center; font-size: 1.7rem; font-weight: 600; background: #FFFDF5; }
+  @media (max-width: 480px) { .name-title .l { width: 46px; height: 46px; font-size: 1.35rem; gap: 6px; } .name-title { gap: 6px; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>அர்ஜுன்ராச்</h1>
+    <h1 class="name-title" aria-label="அர்ஜுன்ராச்"><span class="l">அ</span><span class="l">ர்</span><span class="l">ஜு</span><span class="l">ன்</span><span class="l">ரா</span><span class="l">ச்</span></h1>
     <nav>
       <a href="index.html">முகப்பு</a>
       <a href="about.html" class="active">அறிமுகம்</a>
