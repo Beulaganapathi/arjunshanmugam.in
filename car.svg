@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="அ-வாகனம்">
+<rect width="400" height="300" fill="#F3EEFB"/>
+
+<path d="M60,190 h180 l-20,-40 h-90 l-30,40 z" fill="#7FB2E5" stroke="#1D4E80" stroke-width="3"/>
+<circle cx="110" cy="200" r="20" fill="#3B2F1E"/>
+<circle cx="210" cy="200" r="20" fill="#3B2F1E"/>
+<circle cx="110" cy="200" r="7" fill="#F3EEFB"/>
+<circle cx="210" cy="200" r="7" fill="#F3EEFB"/>
+<circle cx="290" cy="130" r="9" fill="#8A4A12"/>
+<circle cx="310" cy="110" r="7" fill="#8A4A12"/>
+<circle cx="325" cy="140" r="6" fill="#8A4A12"/>
+<circle cx="305" cy="160" r="8" fill="#8A4A12"/>
+<rect x="40" y="240" width="320" height="10" rx="5" fill="#3B2F1E" opacity="0.25"/>
+</svg>

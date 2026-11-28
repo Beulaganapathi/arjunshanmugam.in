@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="கல்லாப்பெட்டி">
+<rect width="400" height="300" fill="#F3EEFB"/>
+
+<rect x="90" y="130" width="220" height="110" rx="10" fill="#B9A6DD" stroke="#3B2F1E" stroke-width="3"/>
+<rect x="110" y="95" width="180" height="40" rx="6" fill="#FFFFFF" stroke="#3B2F1E" stroke-width="3"/>
+<rect x="120" y="150" width="60" height="18" fill="#7FB2E5" stroke="#3B2F1E" stroke-width="2"/>
+<rect x="190" y="150" width="60" height="18" fill="#F0A868" stroke="#3B2F1E" stroke-width="2"/>
+<circle cx="200" cy="200" r="12" fill="#F1C40F" stroke="#3B2F1E" stroke-width="2"/>
+<rect x="60" y="240" width="280" height="12" rx="6" fill="#3B2F1E" opacity="0.25"/>
+</svg>
