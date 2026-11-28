@@ -64,6 +64,7 @@
   }
   .pager { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
   .pager a { width: 40px; height: 40px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #FFECD9; color: #8A4A12; border: 1px solid #F0A868; text-decoration: none; font-weight: 600; }
+  .pager a.wide { width: auto; border-radius: 999px; padding: 0 18px; }
   .pager a.active { border-width: 2px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
 </style>
 </head>
@@ -111,14 +112,20 @@
     });
     pager.innerHTML = '';
     if (pages > 1) {
-      for (let i = 1; i <= pages; i++) {
+      const WINDOW = 3;
+      const block = Math.floor((page - 1) / WINDOW);
+      const first = block * WINDOW + 1;
+      const last = Math.min(pages, first + WINDOW - 1);
+      const link = (n, label, cls) => {
         const a = document.createElement('a');
-        const q = new URLSearchParams(term ? { q: term, page: i } : { page: i });
-        a.href = '?' + q.toString();
-        a.textContent = i;
-        if (i === page) a.className = 'active';
+        a.href = '?' + new URLSearchParams(term ? { q: term, page: n } : { page: n }).toString();
+        a.textContent = label;
+        if (cls) a.className = cls;
         pager.appendChild(a);
-      }
+      };
+      if (block > 0) link(first - 1, 'முந்தைய', 'wide');
+      for (let i = first; i <= last; i++) link(i, i, i === page ? 'active' : '');
+      if (last < pages) link(last + 1, 'நெக்ஸ்ட்', 'wide');
     }
   });
 </script>
