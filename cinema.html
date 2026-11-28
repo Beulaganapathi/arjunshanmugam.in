@@ -31,9 +31,11 @@
     .topbar nav a { padding: 4px 0; }
   }
   .topbar nav a.tab { display: inline-block; background: #FFF8FA; color: #4B3A74; border: 1px solid #B9A6DD; border-radius: 999px; padding: 8px 18px; font-size: 0.95rem; box-shadow: 0 2px 4px rgba(75,58,116,0.12); cursor: pointer; transition: background 0.15s, transform 0.1s; }
-  .topbar nav a.tab:hover { background: #E4D9F5; transform: translateY(-1px); }
-  .topbar nav a.tab.active { background: #6B4FA0; border-color: #6B4FA0; color: #FFFFFF; box-shadow: 0 2px 6px rgba(107,79,160,0.35); }
   @media (max-width: 480px) { .topbar nav a.tab { padding: 8px 18px; } }
+  .topbar nav a.tab:nth-of-type(odd) { background: #D6E9FB; border-color: #7FB2E5; color: #1D4E80; }
+  .topbar nav a.tab:nth-of-type(even) { background: #FFE0C2; border-color: #F0A868; color: #8A4A12; }
+  .topbar nav a.tab:hover { filter: brightness(0.96); transform: translateY(-1px); }
+  .topbar nav a.tab.active { border-width: 2px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
 </style>
 </head>
 <body>
