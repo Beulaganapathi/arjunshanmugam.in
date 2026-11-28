@@ -25,6 +25,11 @@
   .name-title .l.s_unused { font-size: 0.95rem; width: 36px; height: 36px; }
   @media (max-width: 480px) { .name-title .l.s_unused { width: 30px; height: 30px; font-size: 0.85rem; } .name-title .sep { width: 4px; } }
   .topbar nav { margin-left: auto; justify-content: flex-end; }
+  @media (max-width: 480px) {
+    .topbar { flex-direction: column; align-items: flex-start; }
+    .topbar nav { flex-direction: column; align-items: flex-start; margin-left: 0; gap: 12px; }
+    .topbar nav a { padding: 4px 0; }
+  }
 </style>
 </head>
 <body>
@@ -35,8 +40,6 @@
       <a href="about.html">அறிமுகம்</a>
       <a href="index.html">தமிழ் கவிதைகள்</a>
       <a href="translated.html">தமிழாக்க கவிதைகள்</a>
-      <a href="today.html">இன்றைய கவிதைகள்</a>
-      <a href="poets.html">கவிஞர்கள்</a>
       <a href="cinema.html" class="active">சினிமா</a>
       <form class="search" action="index.html" method="get"><input type="search" name="q" id="q" placeholder="தேடுக..." aria-label="தேடுக"></form>
     </nav>
