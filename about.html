@@ -9,10 +9,11 @@
   body { margin: 0; background: #FFF9E6; color: #3B2F1E; font-family: 'Noto Serif Tamil', 'Latha', serif; line-height: 1.9; }
   .wrap { max-width: 640px; margin: 0 auto; padding: 48px 20px 64px; }
   header { text-align: center; margin-bottom: 48px; border-bottom: 1px solid #E3D6B0; padding-bottom: 28px; }
-  header h1 { font-size: 2.4rem; font-weight: 600; margin: 0 0 8px; }
-  nav { margin-top: 16px; }
-  nav a { color: #3B2F1E; margin: 0 12px; font-size: 0.95rem; text-decoration: none; }
-  nav a:hover { text-decoration: underline; }
+  header h1 { font-size: 2.4rem; font-weight: 600; margin: 0 0 8px; color: #8A4B2E; }
+  nav { margin-top: 22px; display: flex; justify-content: center; gap: 10px; }
+  nav a { color: #8A4B2E; background: #F6E7C1; border: 1px solid #E8CF94; padding: 8px 22px; border-radius: 999px; font-size: 0.95rem; text-decoration: none; }
+  nav a:hover { background: #E8CF94; }
+  nav a.active { background: #B5603E; border-color: #B5603E; color: #FFF9E6; }
   .about { text-align: center; }
   .photo { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 6px solid #FFFDF5; box-shadow: 0 2px 12px rgba(59,47,30,0.15); margin: 0 auto 32px; display: block; background: #F3E9C6; }
   .about p { font-size: 1.08rem; margin: 0 0 18px; }
@@ -30,7 +31,7 @@
     <h1>அர்ஜுன்ராச்</h1>
     <nav>
       <a href="index.html">முகப்பு</a>
-      <a href="about.html">அறிமுகம்</a>
+      <a href="about.html" class="active">அறிமுகம்</a>
     </nav>
   </header>
 
