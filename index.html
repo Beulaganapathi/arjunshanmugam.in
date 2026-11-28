@@ -105,7 +105,7 @@
       const art = document.createElement('article');
       art.className = 'poem';
       art.innerHTML = '<time></time><h2></h2><div class="body"></div>';
-      art.querySelector('time').textContent = p.date;
+      if (p.date) art.querySelector('time').textContent = p.date; else art.querySelector('time').remove();
       art.querySelector('h2').textContent = p.title;
       art.querySelector('.body').textContent = p.body;
       main.appendChild(art);
