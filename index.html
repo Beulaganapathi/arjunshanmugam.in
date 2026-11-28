@@ -95,7 +95,7 @@
   const term = (params.get('q') || '').trim();
   input.value = term;
   const PER = 5;
-  fetch('poems.json').then(r => r.json()).then(poems => {
+  fetch('poems.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(poems => {
     const main = document.getElementById('poems');
     const pager = document.getElementById('pager');
     const list = poems.filter(p => !term || p.title.includes(term) || p.body.includes(term));
