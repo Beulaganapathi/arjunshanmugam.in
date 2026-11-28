@@ -34,20 +34,23 @@
   .topbar nav a:hover { background: none; border-bottom-color: #E3D6B0; }
   .topbar nav a.active { background: none; color: #6B4FA0; border-bottom-color: #6B4FA0; }
   @media (max-width: 480px) { .topbar .name-title .l { width: 34px; height: 34px; font-size: 1rem; } .topbar nav { gap: 16px; } }
+  .home-link { text-decoration: none; }
+  nav form.search { margin: 0; }
+  nav input[type=search] { font: inherit; font-size: 0.95rem; padding: 7px 14px; border: 1px solid #E3D6B0; border-radius: 999px; background: #FFF8FA; color: #3B2F1E; width: 150px; }
+  nav input[type=search]:focus { outline: none; border-color: #6B4FA0; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="topbar">
-    <h1 class="name-title" aria-label="அர்ஜுன்ராச்"><span class="l">அ</span><span class="l">ர்</span><span class="l">ஜு</span><span class="l">ன்</span><span class="l">ரா</span><span class="l">ச்</span></h1>
+    <a href="index.html" class="home-link"><h1 class="name-title" aria-label="அர்ஜுன்ராச்"><span class="l">அ</span><span class="l">ர்</span><span class="l">ஜு</span><span class="l">ன்</span><span class="l">ரா</span><span class="l">ச்</span></h1></a>
     <nav>
-      
-      
+      <a href="about.html" class="active">அறிமுகம்</a>
       <a href="index.html">தமிழ் கவிதைகள்</a>
       <a href="haiku.html">ஹைக்கூ</a>
-      <a href="today.html">இன்றைய கவிதை</a>
+      <a href="today.html">இன்றைய கவிதைகள்</a>
       <a href="poets.html">கவிஞர்கள்</a>
-      <a href="about.html" class="active">அறிமுகம்</a>
+      <form class="search" action="index.html" method="get"><input type="search" name="q" id="q" placeholder="தேடுக..." aria-label="தேடுக"></form>
     </nav>
   </header>
 
