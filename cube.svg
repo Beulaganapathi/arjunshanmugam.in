@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="ரூபிக் கியூப் வீடு">
+<rect width="400" height="300" fill="#F3EEFB"/>
+<polygon points="110,110 200,40 290,110" fill="#B9A6DD" stroke="#3B2F1E" stroke-width="3"/>
+<rect x="130" y="110" width="200" height="160" fill="none"/>
+<rect x="130.0" y="110.0" width="66.6" height="53.3" fill="#E74C3C" stroke="#3B2F1E" stroke-width="2"/><rect x="196.6" y="110.0" width="66.6" height="53.3" fill="#F1C40F" stroke="#3B2F1E" stroke-width="2"/><rect x="263.2" y="110.0" width="66.6" height="53.3" fill="#2ECC71" stroke="#3B2F1E" stroke-width="2"/><rect x="130.0" y="163.3" width="66.6" height="53.3" fill="#3498DB" stroke="#3B2F1E" stroke-width="2"/><rect x="196.6" y="163.3" width="66.6" height="53.3" fill="#FFFFFF" stroke="#3B2F1E" stroke-width="2"/><rect x="263.2" y="163.3" width="66.6" height="53.3" fill="#E67E22" stroke="#3B2F1E" stroke-width="2"/><rect x="130.0" y="216.6" width="66.6" height="53.3" fill="#9B59B6" stroke="#3B2F1E" stroke-width="2"/><rect x="196.6" y="216.6" width="66.6" height="53.3" fill="#F1C40F" stroke="#3B2F1E" stroke-width="2"/><rect x="263.2" y="216.6" width="66.6" height="53.3" fill="#2ECC71" stroke="#3B2F1E" stroke-width="2"/>
+<rect x="130" y="110" width="200" height="160" fill="none" stroke="#3B2F1E" stroke-width="3"/>
+<rect x="180" y="200" width="40" height="70" fill="#3B2F1E" opacity="0.0"/>
+</svg>

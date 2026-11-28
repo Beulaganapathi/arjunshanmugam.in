@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="குரல் தந்து உதவுதல்">
+<rect width="400" height="300" fill="#F3EEFB"/>
+<ellipse cx="190" cy="190" rx="110" ry="48" fill="#E8C49A" stroke="#3B2F1E" stroke-width="3"/>
+<circle cx="290" cy="150" r="42" fill="#E8C49A" stroke="#3B2F1E" stroke-width="3"/>
+<polygon points="260,118 276,80 292,118" fill="#E8C49A" stroke="#3B2F1E" stroke-width="3"/>
+<polygon points="300,118 318,82 326,122" fill="#E8C49A" stroke="#3B2F1E" stroke-width="3"/>
+<circle cx="306" cy="144" r="5" fill="#3B2F1E"/>
+<ellipse cx="335" cy="162" rx="8" ry="6" fill="#3B2F1E"/>
+<path d="M300,190 Q330,176 320,150" fill="none" stroke="#3B2F1E" stroke-width="10" stroke-linecap="round"/>
+<rect x="110" y="224" width="16" height="48" rx="6" fill="#E8C49A" stroke="#3B2F1E" stroke-width="3"/>
+<rect x="160" y="224" width="16" height="48" rx="6" fill="#E8C49A" stroke="#3B2F1E" stroke-width="3"/>
+<rect x="230" y="224" width="16" height="48" rx="6" fill="#E8C49A" stroke="#3B2F1E" stroke-width="3"/>
+<rect x="270" y="224" width="16" height="48" rx="6" fill="#E8C49A" stroke="#3B2F1E" stroke-width="3"/>
+<path d="M60,70 h130 a14,14 0 0 1 14,14 v30 a14,14 0 0 1 -14,14 h-70 l-18,14 v-14 h-42 a14,14 0 0 1 -14,-14 v-30 a14,14 0 0 1 14,-14 z" fill="#FFFFFF" stroke="#5A3E8C" stroke-width="3"/>
+<text x="125" y="108" font-family="Noto Sans Tamil, Latha, sans-serif" font-size="24" fill="#5A3E8C" text-anchor="middle">லொள் லொள்</text>
+</svg>
