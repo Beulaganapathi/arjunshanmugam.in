@@ -1,100 +1,112 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ta">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>அறிமுகம் - அர்ஜுன்ராச்</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@400;600&display=swap" rel="stylesheet">
-<style>
-  body { margin: 0; background: #EDE6F7; color: #3B2F1E; font-family: 'Noto Serif Tamil', 'Latha', serif; line-height: 1.9; }
-  .wrap { max-width: 640px; margin: 0 auto; padding: 48px 20px 64px; }
-  header { text-align: center; margin-bottom: 48px; border-bottom: 1px solid #E3D6B0; padding-bottom: 28px; }
-  header h1 { font-size: 2.4rem; font-weight: 600; margin: 0 0 8px; color: #5A3E8C; }
-  nav { margin-top: 22px; display: flex; justify-content: center; gap: 10px; }
-  nav a { color: #5A3E8C; background: #F6E7C1; border: 1px solid #E8CF94; padding: 8px 22px; border-radius: 999px; font-size: 0.95rem; text-decoration: none; }
-  nav a:hover { background: #E8CF94; }
-  nav a.active { background: #6B4FA0; border-color: #6B4FA0; color: #FFF9E6; }
-  .about { text-align: center; }
-  .photo { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 6px solid #FFFDF5; box-shadow: 0 2px 12px rgba(59,47,30,0.15); margin: 0 auto 32px; display: block; background: #F3E9C6; }
-  .about p { font-size: 1.08rem; margin: 0 0 18px; }
-  .about .name { font-size: 1.4rem; font-weight: 600; margin-bottom: 24px; }
-  @media (max-width: 480px) {
-    header h1 { font-size: 2rem; }
-    .wrap { padding: 32px 16px 48px; }
-    .photo { width: 150px; height: 150px; }
-  }
-  .name-title { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 0 0 8px; }
-  .name-title .l { width: 56px; height: 56px; border-radius: 50%; border: 2px solid #6B4FA0; color: #5A3E8C; display: inline-flex; align-items: center; justify-content: center; font-size: 1.7rem; font-weight: 600; background: #FFF8FA; }
-  @media (max-width: 480px) { .name-title .l { width: 46px; height: 46px; font-size: 1.35rem; gap: 6px; } .name-title { gap: 6px; } }
-  .topbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; text-align: left; margin-bottom: 48px; padding-bottom: 20px; border-bottom: 1px solid #E3D6B0; }
-  .topbar .name-title { margin: 0; gap: 6px; }
-  .topbar .name-title .l { width: 36px; height: 36px; font-size: 1.15rem; border-width: 1.5px; }
-  .topbar nav { margin: 0; gap: 22px; }
-  .topbar nav a { background: none; border: none; border-bottom: 2px solid transparent; border-radius: 0; padding: 6px 2px; font-size: 1rem; color: #3B2F1E; }
-  .topbar nav a:hover { background: none; border-bottom-color: #E3D6B0; }
-  .topbar nav a.active { background: none; color: #6B4FA0; border-bottom-color: #6B4FA0; }
-  @media (max-width: 480px) { .topbar .name-title .l { width: 34px; height: 34px; font-size: 1rem; } .topbar nav { gap: 16px; } }
-  .home-link { text-decoration: none; }
-  nav form.search { margin: 0; }
-  nav input[type=search] { font: inherit; font-size: 0.95rem; padding: 7px 14px; border: 1px solid #E3D6B0; border-radius: 999px; background: #FFF8FA; color: #3B2F1E; width: 150px; }
-  nav input[type=search]:focus { outline: none; border-color: #6B4FA0; box-shadow: 0 0 0 3px rgba(107,79,160,0.2); }
-  .name-title .sep { width: 8px; }
-  .name-title .l.s_unused { font-size: 0.95rem; width: 36px; height: 36px; }
-  @media (max-width: 480px) { .name-title .l.s_unused { width: 30px; height: 30px; font-size: 0.85rem; } .name-title .sep { width: 4px; } }
-  .topbar nav { margin-left: auto; justify-content: flex-end; }
-  @media (max-width: 480px) {
-    .topbar { flex-direction: column; align-items: flex-start; }
-    .topbar nav { flex-direction: column; align-items: flex-start; margin-left: 0; gap: 12px; }
-    .topbar nav a { padding: 4px 0; }
-  }
-  .topbar nav a.tab { display: inline-block; background: #FFF8FA; color: #4B3A74; border: 1px solid #B9A6DD; border-radius: 999px; padding: 8px 18px; font-size: 0.95rem; box-shadow: 0 2px 4px rgba(75,58,116,0.12); cursor: pointer; transition: background 0.15s, transform 0.1s; }
-  @media (max-width: 480px) { .topbar nav a.tab { padding: 8px 18px; } }
-  .topbar nav a.tab:nth-of-type(odd) { background: #D6E9FB; border-color: #7FB2E5; color: #1D4E80; }
-  .topbar nav a.tab:nth-of-type(even) { background: #FFECD9; border-color: #F0A868; color: #8A4A12; }
-  .topbar nav a.tab:hover { filter: brightness(0.96); transform: translateY(-1px); }
-  .topbar nav a.tab.active { border-width: 2px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
-  @media (max-width: 480px) {
-    .name-title { gap: 6px; }
-    .name-title .l { width: 34px; height: 34px; font-size: 1rem; }
-    .name-title .sep { flex-basis: 100%; width: 100%; height: 0; }
-    .name-title .sep + .l { margin-left: 80px; }
-  }
-  .about { display: flex; align-items: flex-start; gap: 28px; text-align: left; }
-  .about .photo { margin: 0; flex-shrink: 0; width: 200px; height: 200px; }
-  .about .name { margin-top: 0; }
-  @media (max-width: 480px) { .about { flex-direction: column; align-items: center; text-align: center; gap: 0; } .about .photo { margin: 0 auto 24px; width: 160px; height: 160px; } }
-  .about .role { color: #7A6A4E; margin-top: -10px; font-size: 1rem; }
-  .about mark.hl { background: #E4D9F5; color: #4B3A74; padding: 0 6px; border-radius: 6px; font-weight: 600; }
-  .about .sign { text-align: right; font-style: italic; color: #7A6A4E; margin-top: 28px; }
-  @media (max-width: 480px) { .about .sign { text-align: center; } }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>அறிமுகம் - அர்ஜுன்ராச்</title>
+  <meta name="description" content="ச. அர்ஜூன்ராச் — கவிஞர் | எழுத்தாளர். 'ராஜ Single' கவிதைத் தொகுப்பின் ஆசிரியர்.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+Tamil:wght@400;500;600&family=Noto+Serif+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
-  <header class="topbar">
-    <a href="index.html" class="home-link"><h1 class="name-title" aria-label="அர்ஜுன்ராச் கவிதைகள்"><span class="l">அ</span><span class="l">ர்</span><span class="l">ஜு</span><span class="l">ன்</span><span class="l">ரா</span><span class="l">ச்</span><span class="sep"></span><span class="l">க</span><span class="l">வி</span><span class="l">தை</span><span class="l">க</span><span class="l">ள்</span></h1></a>
-    <nav>
-      <a class="tab active" href="about.html">அறிமுகம்</a>
-      <a class="tab" href="index.html">தமிழ் கவிதைகள்</a>
-      <a class="tab" href="translated.html">தமிழாக்க கவிதைகள்</a>
-      <a class="tab" href="essays.html">கட்டுரைகள்</a>
-      <a class="tab" href="cinema.html">சினிமா</a>
-      <form class="search" action="index.html" method="get"><input type="search" name="q" id="q" placeholder="தேடுக..." aria-label="தேடுக"></form>
-    </nav>
-  </header>
+  <div id="top" class="site-shell">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-wordmark">அர்ஜுன்ராச் கவிதைகள்</a>
 
-  <section class="about">
-    <!-- photo: உங்க GitHub repo-ல arjun.jpg என்ற பெயரில் upload பண்ணுங்க -->
-    <img class="photo" src="arjun.jpg" alt="அர்ஜுன்ராச்">
-    <p class="name">ச. அர்ஜூன்ராச்</p>
-    <p class="role">கவிஞர் | எழுத்தாளர்</p>
-    <p>வாழ்வின் எளிய தருணங்களையும், மனித மனத்தின் நுட்பமான உணர்வுகளையும் கவிதை மொழியில் பதிவு செய்பவர் ச. அர்ஜூன்ராச்.</p>
-    <p>அன்றாட வாழ்வின் அனுபவங்கள், தனிமை, மனித உறவுகள், சமூகத்தின் முரண்கள், காலத்தின் மாற்றங்கள் எனப் பல்வேறு தளங்களில் இவரது கவிதைகள் பயணிக்கின்றன. எளிய சொற்களின் வழியே ஆழமான சிந்தனைகளையும், நுட்பமான வாழ்வியல் பார்வைகளையும் வெளிப்படுத்துவது இவரது எழுத்தின் தனித்துவமாகும்.</p>
-    <p>சமகாலத்தின் பல்வேறு அச்சு மற்றும் இணைய இலக்கிய இதழ்களில் இவரது கவிதைகள் வெளியாகியுள்ளன. <mark class="hl">'ராஜ Single'</mark> என்ற கவிதைத் தொகுப்பின் ஆசிரியர்.</p>
-    <p>வாழ்வைக் கவனிப்பதும், அதன் நுண்ணிய அசைவுகளை எழுத்தில் பதிவு செய்வதும் இவரது படைப்புலகின் அடையாளமாகத் திகழ்கின்றன.</p>
-    <p>கவிதை என்பது உணர்வுகளின் வெளிப்பாடு மட்டுமல்ல; வாழ்வைத் திரும்பிப் பார்க்கும் ஒரு பார்வையும் கூட.</p>
-    <p class="sign">இப்படிக்கு - காஞ்சி.பூ.கணபதி</p>
-  </section>
-</div>
+        <nav class="desktop-nav" aria-label="முதன்மை வழிசெலுத்தல்">
+          <a href="index.html" class="nav-link">தமிழ் கவிதைகள்</a>
+          <a href="about.html" class="nav-link active" aria-current="page">அறிமுகம்</a>
+          <a href="translated.html" class="nav-link">தமிழாக்க கவிதைகள்</a>
+          <a href="essays.html" class="nav-link">கட்டுரைகள்</a>
+          <a href="cinema.html" class="nav-link">சினிமா</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="index.html#poems-archive" class="btn btn-primary btn-sm">Admin Login</a>
+          <button type="button" id="menu-toggle" class="menu-toggle" aria-label="பட்டியலைத் திற" aria-expanded="false">☰</button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav" class="mobile-nav" aria-label="மொபைல் வழிசெலுத்தல்">
+        <a href="index.html">தமிழ் கவிதைகள்</a>
+        <a href="about.html" class="active" aria-current="page">அறிமுகம்</a>
+        <a href="translated.html">தமிழாக்க கவிதைகள்</a>
+        <a href="essays.html">கட்டுரைகள்</a>
+        <a href="cinema.html">சினிமா</a>
+      </nav>
+    </header>
+
+    <main class="site-main">
+      <section class="about-section">
+        <div class="about-header">
+          <div>
+            <p class="kicker">அறிமுகம் · கவிஞர் | எழுத்தாளர்</p>
+            <h1 class="section-heading">ச. அர்ஜூன்ராச்</h1>
+          </div>
+          <p class="kicker">&lsquo;ராஜ Single&rsquo; கவிதைத் தொகுப்பின் ஆசிரியர்</p>
+        </div>
+
+        <div class="about-grid">
+          <aside>
+            <figure class="portrait-card">
+              <img src="arjun.jpg" alt="ச. அர்ஜூன்ராச்">
+              <figcaption>
+                <span>ச. அர்ஜூன்ராச்</span>
+                <span>arjunshanmugam.in</span>
+              </figcaption>
+            </figure>
+
+            <div class="book-callout">
+              <p class="book-callout-kicker">கவிதைத் தொகுப்பு</p>
+              <h2>&lsquo;ராஜ Single&rsquo;</h2>
+              <p>சமகால அச்சு மற்றும் இணைய இலக்கிய இதழ்களில் வெளியான கவிதைகளின் தொகுப்பாக வெளிவந்த நூல்.</p>
+            </div>
+          </aside>
+
+          <div>
+            <div class="bio-prose">
+              <p class="lead">வாழ்வின் எளிய தருணங்களையும், மனித மனத்தின் நுட்பமான உணர்வுகளையும் கவிதை மொழியில் பதிவு செய்பவர் ச. அர்ஜூன்ராச்.</p>
+              <p>அன்றாட வாழ்வின் அனுபவங்கள், தனிமை, மனித உறவுகள், சமூகத்தின் முரண்கள், காலத்தின் மாற்றங்கள் எனப் பல்வேறு தளங்களில் இவரது கவிதைகள் பயணிக்கின்றன. எளிய சொற்களின் வழியே ஆழமான சிந்தனைகளையும், நுட்பமான வாழ்வியல் பார்வைகளையும் வெளிப்படுத்துவது இவரது எழுத்தின் தனித்துவமாகும்.</p>
+              <p>சமகாலத்தின் பல்வேறு அச்சு மற்றும் இணைய இலக்கிய இதழ்களில் இவரது கவிதைகள் வெளியாகியுள்ளன. <span class="book-hl">&lsquo;ராஜ Single&rsquo;</span> என்ற கவிதைத் தொகுப்பின் ஆசிரியர்.</p>
+              <p>வாழ்வைக் கவனிப்பதும், அதன் நுண்ணிய அசைவுகளை எழுத்தில் பதிவு செய்வதும் இவரது படைப்புலகின் அடையாளமாகத் திகழ்கின்றன.</p>
+              <p>கவிதை என்பது உணர்வுகளின் வெளிப்பாடு மட்டுமல்ல; வாழ்வைத் திரும்பிப் பார்க்கும் ஒரு பார்வையும் கூட.</p>
+            </div>
+
+            <div class="about-footer-row">
+              <p class="signature">இப்படிக்கு - காஞ்சி.பூ.கணபதி</p>
+              <a href="index.html" class="btn btn-primary">தமிழ் கவிதைகளைப் படிக்க →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>&copy; ச. அர்ஜூன்ராச் · arjunshanmugam.in</span>
+        <div class="footer-links">
+          <a href="index.html">தமிழ் கவிதைகள்</a>
+          <a href="about.html">அறிமுகம்</a>
+          <a href="translated.html">தமிழாக்க கவிதைகள்</a>
+          <a href="essays.html">கட்டுரைகள்</a>
+          <a href="cinema.html">சினிமா</a>
+          <a href="#top">மேலே செல்ல ↑</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const btn = document.getElementById('menu-toggle');
+    const nav = document.getElementById('mobile-nav');
+    btn.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? '✕' : '☰';
+    });
+  </script>
 </body>
 </html>

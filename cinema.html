@@ -1,63 +1,80 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ta">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>சினிமா - அர்ஜுன்ராச்</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@400;600&display=swap" rel="stylesheet">
-<style>
-  body { margin: 0; background: #EDE6F7; color: #3B2F1E; font-family: 'Noto Serif Tamil', 'Latha', serif; line-height: 1.9; }
-  .wrap { max-width: 640px; margin: 0 auto; padding: 48px 20px 64px; }
-  .topbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 48px; padding-bottom: 20px; border-bottom: 1px solid #E3D6B0; }
-  .name-title { display: flex; gap: 6px; margin: 0; flex-wrap: wrap; }
-  .name-title .l { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #6B4FA0; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: 600; background: #6B4FA0; }
-  nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
-  nav a { color: #3B2F1E; text-decoration: none; font-size: 0.98rem; padding: 6px 2px; border-bottom: 2px solid transparent; }
-  nav a:hover { border-bottom-color: #E3D6B0; }
-  nav a.active { color: #6B4FA0; border-bottom-color: #6B4FA0; }
-  .empty { text-align: center; color: #7A6A4E; margin-top: 60px; }
-  @media (max-width: 480px) { .wrap { padding: 32px 16px 48px; } .name-title .l { width: 34px; height: 34px; font-size: 1rem; } }
-  .home-link { text-decoration: none; }
-  nav form.search { margin: 0; }
-  nav input[type=search] { font: inherit; font-size: 0.95rem; padding: 7px 14px; border: 1px solid #E3D6B0; border-radius: 999px; background: #FFF8FA; color: #3B2F1E; width: 150px; }
-  nav input[type=search]:focus { outline: none; border-color: #6B4FA0; box-shadow: 0 0 0 3px rgba(107,79,160,0.2); }
-  .name-title .sep { width: 8px; }
-  .name-title .l.s_unused { font-size: 0.95rem; width: 36px; height: 36px; }
-  @media (max-width: 480px) { .name-title .l.s_unused { width: 30px; height: 30px; font-size: 0.85rem; } .name-title .sep { width: 4px; } }
-  .topbar nav { margin-left: auto; justify-content: flex-end; }
-  @media (max-width: 480px) {
-    .topbar { flex-direction: column; align-items: flex-start; }
-    .topbar nav { flex-direction: column; align-items: flex-start; margin-left: 0; gap: 12px; }
-    .topbar nav a { padding: 4px 0; }
-  }
-  .topbar nav a.tab { display: inline-block; background: #FFF8FA; color: #4B3A74; border: 1px solid #B9A6DD; border-radius: 999px; padding: 8px 18px; font-size: 0.95rem; box-shadow: 0 2px 4px rgba(75,58,116,0.12); cursor: pointer; transition: background 0.15s, transform 0.1s; }
-  @media (max-width: 480px) { .topbar nav a.tab { padding: 8px 18px; } }
-  .topbar nav a.tab:nth-of-type(odd) { background: #D6E9FB; border-color: #7FB2E5; color: #1D4E80; }
-  .topbar nav a.tab:nth-of-type(even) { background: #FFECD9; border-color: #F0A868; color: #8A4A12; }
-  .topbar nav a.tab:hover { filter: brightness(0.96); transform: translateY(-1px); }
-  .topbar nav a.tab.active { border-width: 2px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
-  @media (max-width: 480px) {
-    .name-title { gap: 6px; }
-    .name-title .l { width: 34px; height: 34px; font-size: 1rem; }
-    .name-title .sep { flex-basis: 100%; width: 100%; height: 0; }
-    .name-title .sep + .l { margin-left: 80px; }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>சினிமா - அர்ஜுன்ராச்</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+Tamil:wght@400;500;600&family=Noto+Serif+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
-  <header class="topbar">
-    <a href="index.html" class="home-link"><h1 class="name-title" aria-label="அர்ஜுன்ராச் கவிதைகள்"><span class="l">அ</span><span class="l">ர்</span><span class="l">ஜு</span><span class="l">ன்</span><span class="l">ரா</span><span class="l">ச்</span><span class="sep"></span><span class="l">க</span><span class="l">வி</span><span class="l">தை</span><span class="l">க</span><span class="l">ள்</span></h1></a>
-    <nav>
-      <a class="tab" href="about.html">அறிமுகம்</a>
-      <a class="tab" href="index.html">தமிழ் கவிதைகள்</a>
-      <a class="tab" href="translated.html">தமிழாக்க கவிதைகள்</a>
-      <a class="tab" href="essays.html">கட்டுரைகள்</a>
-      <a class="tab active" href="cinema.html">சினிமா</a>
-      <form class="search" action="index.html" method="get"><input type="search" name="q" id="q" placeholder="தேடுக..." aria-label="தேடுக"></form>
-    </nav>
-  </header>
-  <p class="empty">சினிமா பாடல்கள் விரைவில்.</p>
-</div>
+  <div id="top" class="site-shell">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-wordmark">அர்ஜுன்ராச் கவிதைகள்</a>
+
+        <nav class="desktop-nav" aria-label="முதன்மை வழிசெலுத்தல்">
+          <a href="index.html" class="nav-link">தமிழ் கவிதைகள்</a>
+          <a href="about.html" class="nav-link">அறிமுகம்</a>
+          <a href="translated.html" class="nav-link">தமிழாக்க கவிதைகள்</a>
+          <a href="essays.html" class="nav-link">கட்டுரைகள்</a>
+          <a href="cinema.html" class="nav-link active" aria-current="page">சினிமா</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="index.html#poems-archive" class="btn btn-primary btn-sm">Admin Login</a>
+          <button type="button" id="menu-toggle" class="menu-toggle" aria-label="பட்டியலைத் திற" aria-expanded="false">☰</button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav" class="mobile-nav" aria-label="மொபைல் வழிசெலுத்தல்">
+        <a href="index.html">தமிழ் கவிதைகள்</a>
+        <a href="about.html">அறிமுகம்</a>
+        <a href="translated.html">தமிழாக்க கவிதைகள்</a>
+        <a href="essays.html">கட்டுரைகள்</a>
+        <a href="cinema.html" class="active" aria-current="page">சினிமா</a>
+      </nav>
+    </header>
+
+    <main class="site-main">
+      <section class="container" style="padding-top:64px;padding-bottom:84px;max-width:820px;">
+        <div class="empty-panel">
+          <p class="kicker">திரைப்பாடல்கள் &amp; காட்சி மொழி குறிப்புகள்</p>
+          <h1>சினிமா</h1>
+          <p class="empty-notice">சினிமா பாடல்கள் விரைவில்.</p>
+          <p class="empty-desc">திரை இசை, பாடல் வரிகள் மற்றும் சினிமா அனுபவங்கள் குறித்த படைப்புகள் விரைவில் இங்கு வெளியிடப்படும்.</p>
+          <div class="hero-cta-row" style="justify-content:center;margin-top:8px;">
+            <a href="index.html" class="btn btn-primary">தமிழ் கவிதைகளைப் படிக்க →</a>
+            <a href="about.html" class="btn btn-secondary">ஆசிரியர் அறிமுகம்</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>&copy; ச. அர்ஜூன்ராச் · arjunshanmugam.in</span>
+        <div class="footer-links">
+          <a href="index.html">தமிழ் கவிதைகள்</a>
+          <a href="about.html">அறிமுகம்</a>
+          <a href="translated.html">தமிழாக்க கவிதைகள்</a>
+          <a href="essays.html">கட்டுரைகள்</a>
+          <a href="cinema.html">சினிமா</a>
+          <a href="#top">மேலே செல்ல ↑</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script>
+    const btn = document.getElementById('menu-toggle');
+    const nav = document.getElementById('mobile-nav');
+    btn.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? '✕' : '☰';
+    });
+  </script>
 </body>
 </html>

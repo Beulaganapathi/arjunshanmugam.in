@@ -1,135 +1,876 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ta">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>அர்ஜுன்ராச் - கவிதைகள்</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@400;600&display=swap" rel="stylesheet">
-<style>
-  body { margin: 0; background: #EDE6F7; color: #3B2F1E; font-family: 'Noto Serif Tamil', 'Latha', serif; line-height: 1.9; }
-  .wrap { max-width: 640px; margin: 0 auto; padding: 48px 20px 64px; }
-  header { text-align: center; margin-bottom: 56px; border-bottom: 1px solid #E3D6B0; padding-bottom: 28px; }
-  header h1 { font-size: 2.4rem; font-weight: 600; margin: 0 0 8px; color: #5A3E8C; }
-  header p { margin: 0; font-size: 0.95rem; color: #7A6A4E; }
-  nav { margin-top: 22px; display: flex; justify-content: center; gap: 10px; }
-  nav a { color: #5A3E8C; background: #F6E7C1; border: 1px solid #E8CF94; padding: 8px 22px; border-radius: 999px; font-size: 0.95rem; text-decoration: none; }
-  nav a:hover { background: #E8CF94; }
-  nav a.active { background: #6B4FA0; border-color: #6B4FA0; color: #FFF9E6; }
-  .poem { margin-bottom: 64px; text-align: center; }
-  .poem time { display: block; font-size: 0.85rem; color: #9A8A6A; margin-bottom: 10px; }
-  .poem h2 { font-size: 1.5rem; font-weight: 600; margin: 0 0 22px; }
-  .poem .body { font-size: 1.08rem; line-height: 2.1; white-space: pre-line; }
-  .poem::after { content: ""; display: block; width: 40px; height: 1px; background: #E3D6B0; margin: 48px auto 0; }
-  footer { text-align: center; font-size: 0.85rem; color: #9A8A6A; margin-top: 40px; }
-  @media (max-width: 480px) {
-    header h1 { font-size: 2rem; }
-    .poem .body { font-size: 1rem; }
-    .wrap { padding: 32px 16px 48px; }
-  }
-  .name-title { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 0 0 8px; }
-  .name-title .l { width: 56px; height: 56px; border-radius: 50%; border: 2px solid #6B4FA0; color: #5A3E8C; display: inline-flex; align-items: center; justify-content: center; font-size: 1.7rem; font-weight: 600; background: #FFF8FA; }
-  @media (max-width: 480px) { .name-title .l { width: 46px; height: 46px; font-size: 1.35rem; gap: 6px; } .name-title { gap: 6px; } }
-  .topbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; text-align: left; margin-bottom: 48px; padding-bottom: 20px; border-bottom: 1px solid #E3D6B0; }
-  .topbar .name-title { margin: 0; gap: 6px; }
-  .topbar .name-title .l { width: 36px; height: 36px; font-size: 1.15rem; border-width: 1.5px; }
-  .topbar nav { margin: 0; gap: 22px; }
-  .topbar nav a { background: none; border: none; border-bottom: 2px solid transparent; border-radius: 0; padding: 6px 2px; font-size: 1rem; color: #3B2F1E; }
-  .topbar nav a:hover { background: none; border-bottom-color: #E3D6B0; }
-  .topbar nav a.active { background: none; color: #6B4FA0; border-bottom-color: #6B4FA0; }
-  @media (max-width: 480px) { .topbar .name-title .l { width: 34px; height: 34px; font-size: 1rem; } .topbar nav { gap: 16px; } }
-  .home-link { text-decoration: none; }
-  nav form.search { margin: 0; }
-  nav input[type=search] { font: inherit; font-size: 0.95rem; padding: 7px 14px; border: 1px solid #E3D6B0; border-radius: 999px; background: #FFF8FA; color: #3B2F1E; width: 150px; }
-  nav input[type=search]:focus { outline: none; border-color: #6B4FA0; box-shadow: 0 0 0 3px rgba(107,79,160,0.2); }
-  .name-title .sep { width: 8px; }
-  .name-title .l.s_unused { font-size: 0.95rem; width: 36px; height: 36px; }
-  @media (max-width: 480px) { .name-title .l.s_unused { width: 30px; height: 30px; font-size: 0.85rem; } .name-title .sep { width: 4px; } }
-  .topbar nav { margin-left: auto; justify-content: flex-end; }
-  @media (max-width: 480px) {
-    .topbar { flex-direction: column; align-items: flex-start; }
-    .topbar nav { flex-direction: column; align-items: flex-start; margin-left: 0; gap: 12px; }
-    .topbar nav a { padding: 4px 0; }
-  }
-  .topbar nav a.tab { display: inline-block; background: #FFF8FA; color: #4B3A74; border: 1px solid #B9A6DD; border-radius: 999px; padding: 8px 18px; font-size: 0.95rem; box-shadow: 0 2px 4px rgba(75,58,116,0.12); cursor: pointer; transition: background 0.15s, transform 0.1s; }
-  @media (max-width: 480px) { .topbar nav a.tab { padding: 8px 18px; } }
-  .topbar nav a.tab:nth-of-type(odd) { background: #D6E9FB; border-color: #7FB2E5; color: #1D4E80; }
-  .topbar nav a.tab:nth-of-type(even) { background: #FFECD9; border-color: #F0A868; color: #8A4A12; }
-  .topbar nav a.tab:hover { filter: brightness(0.96); transform: translateY(-1px); }
-  .topbar nav a.tab.active { border-width: 2px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
-  @media (max-width: 480px) {
-    .name-title { gap: 6px; }
-    .name-title .l { width: 34px; height: 34px; font-size: 1rem; }
-    .name-title .sep { flex-basis: 100%; width: 100%; height: 0; }
-    .name-title .sep + .l { margin-left: 80px; }
-  }
-  .pager { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
-  .pager a { width: 40px; height: 40px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #FFECD9; color: #8A4A12; border: 1px solid #F0A868; text-decoration: none; font-weight: 600; }
-  .pager a.wide { width: auto; border-radius: 999px; padding: 0 18px; }
-  .pager a.active { border-width: 2px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
-  .poem-img { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 auto 28px; border-radius: 14px; box-shadow: 0 2px 10px rgba(59,47,30,0.12); }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>அர்ஜுன்ராச் - கவிதைகள்</title>
+  <meta name="description" content="ச. அர்ஜூன்ராச் — கவிஞர் | எழுத்தாளர். வாழ்வின் எளிய தருணங்களையும், மனித மனத்தின் நுட்பமான உணர்வுகளையும் பதிவு செய்யும் தமிழ் கவிதைகள்.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+Tamil:wght@400;500;600&family=Noto+Serif+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
-  <header class="topbar">
-    <a href="index.html" class="home-link"><h1 class="name-title" aria-label="அர்ஜுன்ராச் கவிதைகள்"><span class="l">அ</span><span class="l">ர்</span><span class="l">ஜு</span><span class="l">ன்</span><span class="l">ரா</span><span class="l">ச்</span><span class="sep"></span><span class="l">க</span><span class="l">வி</span><span class="l">தை</span><span class="l">க</span><span class="l">ள்</span></h1></a>
-    <nav>
-      <a class="tab" href="about.html">அறிமுகம்</a>
-      <a class="tab active" href="index.html">தமிழ் கவிதைகள்</a>
-      <a class="tab" href="translated.html">தமிழாக்க கவிதைகள்</a>
-      <a class="tab" href="essays.html">கட்டுரைகள்</a>
-      <a class="tab" href="cinema.html">சினிமா</a>
-      <form class="search" action="index.html" method="get"><input type="search" name="q" id="q" placeholder="தேடுக..." aria-label="தேடுக"></form>
-    </nav>
-  </header>
+  <div id="top" class="site-shell">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-wordmark">அர்ஜுன்ராச் கவிதைகள்</a>
 
-  <main id="poems"></main>
-  <nav class="pager" id="pager" aria-label="பக்கங்கள்"></nav>
+        <nav class="desktop-nav" aria-label="முதன்மை வழிசெலுத்தல்">
+          <a href="index.html" class="nav-link active" aria-current="page">தமிழ் கவிதைகள்</a>
+          <a href="about.html" class="nav-link">அறிமுகம்</a>
+          <a href="translated.html" class="nav-link">தமிழாக்க கவிதைகள்</a>
+          <a href="essays.html" class="nav-link">கட்டுரைகள்</a>
+          <a href="cinema.html" class="nav-link">சினிமா</a>
+        </nav>
 
-  <footer>&copy; அர்ஜுன்ராச்</footer>
-</div>
+        <div class="header-actions">
+          <button type="button" id="admin-header-btn" class="btn btn-primary btn-sm">Admin Login</button>
+          <button type="button" id="menu-toggle" class="menu-toggle" aria-label="பட்டியலைத் திற" aria-expanded="false">☰</button>
+        </div>
+      </div>
 
-<script>
-  const params = new URLSearchParams(location.search);
-  const input = document.getElementById('q');
-  const term = (params.get('q') || '').trim();
-  input.value = term;
-  const PER = 5;
-  fetch('poems.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(poems => {
-    const main = document.getElementById('poems');
-    const pager = document.getElementById('pager');
-    const list = poems.filter(p => !term || p.title.includes(term) || p.body.includes(term));
-    const pages = Math.max(1, Math.ceil(list.length / PER));
-    const page = Math.min(Math.max(1, parseInt(params.get('page') || '1', 10) || 1), pages);
-    main.innerHTML = '';
-    list.slice((page - 1) * PER, page * PER).forEach(p => {
-      const art = document.createElement('article');
-      art.className = 'poem';
-      art.innerHTML = (p.image ? '<img class="poem-img" alt=""><' : '<') + 'time></time><h2></h2><div class="body"></div>';
-      if (p.image) art.querySelector('.poem-img').src = p.image;
-      if (p.date) art.querySelector('time').textContent = p.date; else art.querySelector('time').remove();
-      art.querySelector('h2').textContent = p.title;
-      art.querySelector('.body').textContent = p.body;
-      main.appendChild(art);
-    });
-    pager.innerHTML = '';
-    if (pages > 1) {
-      const WINDOW = 3;
-      const block = Math.floor((page - 1) / WINDOW);
-      const first = block * WINDOW + 1;
-      const last = Math.min(pages, first + WINDOW - 1);
-      const link = (n, label, cls) => {
+      <nav id="mobile-nav" class="mobile-nav" aria-label="மொபைல் வழிசெலுத்தல்">
+        <a href="index.html" class="active" aria-current="page">தமிழ் கவிதைகள்</a>
+        <a href="about.html">அறிமுகம்</a>
+        <a href="translated.html">தமிழாக்க கவிதைகள்</a>
+        <a href="essays.html">கட்டுரைகள்</a>
+        <a href="cinema.html">சினிமா</a>
+      </nav>
+    </header>
+
+    <main class="site-main">
+      <!-- Editorial Opening Spread -->
+      <section class="hero-section">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div class="hero-copy-top">
+                <p class="kicker">ச. அர்ஜூன்ராச் · கவிஞர் &amp; எழுத்தாளர் · &lsquo;ராஜ Single&rsquo; ஆசிரியர்</p>
+                <h1 class="hero-title">வாழ்வின் நுட்பமான அசைவுகளைப் பதிவு செய்யும் தமிழ் கவிதைகள்.</h1>
+                <p class="hero-lead">அன்றாட வாழ்வின் அனுபவங்கள், தனிமை, மனித உறவுகள், சமூகத்தின் முரண்கள் மற்றும் காலத்தின் மாற்றங்களை எளிய சொற்களின் வழியே ஆழமாகப் பேசும் ச. அர்ஜூன்ராச் அவர்களின் கவிதைத் தொகுப்பு.</p>
+                <div class="hero-cta-row">
+                  <a href="#poems-archive" class="btn btn-primary">கவிதைகளைப் படிக்க →</a>
+                  <a href="about.html" class="btn btn-secondary">ஆசிரியர் அறிமுகம்</a>
+                </div>
+              </div>
+
+              <blockquote class="hero-quote">
+                “கவிதை என்பது உணர்வுகளின் வெளிப்பாடு மட்டுமல்ல; வாழ்வைத் திரும்பிப் பார்க்கும் ஒரு பார்வையும் கூட.”
+              </blockquote>
+            </div>
+
+            <div id="featured-spotlight"></div>
+          </div>
+
+          <div class="meta-strip">
+            <div>
+              <span class="meta-strip-val" id="total-poems-stat">தமிழ் கவிதைகள்</span>
+              <span class="meta-strip-label">அசல் ஓவியங்களுடன் தமிழ் கவிதைத் தொகுப்பு</span>
+            </div>
+            <div>
+              <span class="meta-strip-val">&lsquo;ராஜ Single&rsquo;</span>
+              <span class="meta-strip-label">வெளியிடப்பட்ட கவிதை நூல்</span>
+            </div>
+            <div>
+              <span class="meta-strip-val">arjunshanmugam.in</span>
+              <span class="meta-strip-label">ச. அர்ஜூன்ராச் · அதிகாரப்பூர்வ இலக்கியத் தளம்</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Poems Archive -->
+      <section id="poems-archive" class="archive-section">
+        <div class="container">
+          <!-- Admin Publishing Bar -->
+          <div id="admin-bar" class="admin-bar">
+            <div>
+              <span class="admin-bar-title">Admin Mode · நிர்வாகி பயன்முறை</span>
+              <span id="admin-notice" class="admin-bar-desc">புதிய கவிதைகளைப் பதிவிடவும், திருத்தவும் அல்லது GitHub-க்காக poems.json பதிவிறக்கவும்.</span>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" id="open-composer-btn" class="btn btn-primary btn-sm">+ புதிய கவிதை பதிவிடு</button>
+              <button type="button" id="download-json-btn" class="btn btn-secondary btn-sm">poems.json பதிவிறக்கு</button>
+              <button type="button" id="admin-logout-btn" class="btn btn-secondary btn-sm">வெளியேறு</button>
+            </div>
+          </div>
+
+          <div class="archive-header">
+            <div class="archive-header-top">
+              <div>
+                <p class="kicker">கவிதைத் தொகுப்பு</p>
+                <h2 class="section-heading">தமிழ் கவிதைகள்</h2>
+              </div>
+
+              <div class="toolbar-group">
+                <div class="segmented" role="group" aria-label="கவிதை வடிகட்டி">
+                  <button type="button" id="filter-all" class="active">அனைத்தும்</button>
+                  <button type="button" id="filter-saved">சேமித்தவை (0)</button>
+                </div>
+
+                <div class="segmented subtle" role="group" aria-label="வாசிப்பு வடிவம்">
+                  <button type="button" id="view-grid" class="active">பட்டியல்</button>
+                  <button type="button" id="view-book">புத்தக வாசிப்பு</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="search-row">
+              <div class="search-box">
+                <input type="search" id="search-input" placeholder="தலைப்பு அல்லது வரிகளில் தேடுக..." aria-label="கவிதைகளைத் தேடுக">
+                <button type="button" id="search-clear" class="search-clear" aria-label="தேடலை அழி">✕</button>
+              </div>
+
+              <div class="toolbar-group">
+                <div id="book-size-controls" class="segmented" role="group" aria-label="எழுத்து அளவு" style="display:none;">
+                  <button type="button" data-size="sm">அ-</button>
+                  <button type="button" data-size="md" class="active">அ</button>
+                  <button type="button" data-size="lg">அ+</button>
+                </div>
+                <span id="result-count" class="result-count"></span>
+              </div>
+            </div>
+          </div>
+
+          <div id="poems-container"></div>
+          <nav id="pager" class="pager" aria-label="கவிதை பக்கங்கள்"></nav>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>&copy; ச. அர்ஜூன்ராச் · arjunshanmugam.in</span>
+        <div class="footer-links">
+          <a href="index.html">தமிழ் கவிதைகள்</a>
+          <a href="about.html">அறிமுகம்</a>
+          <a href="translated.html">தமிழாக்க கவிதைகள்</a>
+          <a href="essays.html">கட்டுரைகள்</a>
+          <a href="cinema.html">சினிமா</a>
+          <a href="#top">மேலே செல்ல ↑</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Focused Poem Reader Modal -->
+  <div id="poem-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <article class="modal-sheet">
+      <header class="modal-header">
+        <span id="modal-meta" class="kicker"></span>
+        <div class="toolbar-group">
+          <div id="modal-size-controls" class="segmented subtle" role="group" aria-label="எழுத்து அளவு">
+            <button type="button" data-size="sm">அ-</button>
+            <button type="button" data-size="md" class="active">அ</button>
+            <button type="button" data-size="lg">அ+</button>
+          </div>
+          <button type="button" id="modal-save" class="icon-btn">சேமி</button>
+          <button type="button" id="modal-copy" class="icon-btn">நகலெடு</button>
+          <button type="button" id="modal-close" class="icon-btn" aria-label="மூடு">✕</button>
+        </div>
+      </header>
+
+      <div class="modal-body">
+        <div id="modal-art-wrap" class="art-frame book-art" style="display:none;">
+          <img id="modal-img" alt="">
+        </div>
+        <h2 id="modal-title"></h2>
+        <div class="modal-rule" aria-hidden="true"></div>
+        <div id="modal-poem-body" class="poem-stanzas size-md"></div>
+        <p class="modal-author">— ச. அர்ஜூன்ராச்</p>
+      </div>
+
+      <footer class="modal-footer">
+        <button type="button" id="modal-prev" class="btn btn-secondary btn-sm">← முந்தைய கவிதை</button>
+        <span id="modal-counter" class="result-count"></span>
+        <button type="button" id="modal-next" class="btn btn-secondary btn-sm">அடுத்த கவிதை →</button>
+      </footer>
+    </article>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div id="login-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+    <div class="modal-sheet" style="max-width:440px;">
+      <header class="modal-header">
+        <h2 id="login-modal-title" style="font-size:1.1rem;">Admin Login · நிர்வாகி உள்நுழைவு</h2>
+        <button type="button" id="login-close" class="icon-btn" aria-label="மூடு">✕</button>
+      </header>
+      <form id="login-form" class="modal-form">
+        <p id="login-desc" class="kicker" style="line-height:1.6;"></p>
+        <div class="field">
+          <label for="admin-passcode" id="passcode-label">கடவுச்சொல் (Passcode)</label>
+          <input type="password" id="admin-passcode" required minlength="4" placeholder="குறைந்தது 4 எழுத்துகள்...">
+        </div>
+        <div class="field" id="confirm-field" style="display:none;">
+          <label for="admin-passcode-confirm">கடவுச்சொல்லை உறுதி செய்</label>
+          <input type="password" id="admin-passcode-confirm" minlength="4" placeholder="மீண்டும் உள்ளிடவும்...">
+        </div>
+        <div id="login-error" class="error-box" role="alert"></div>
+        <div class="modal-actions">
+          <button type="button" id="reset-passcode-btn" class="text-action" style="font-size:0.78rem;">கடவுச்சொல் மீட்டமை</button>
+          <button type="submit" id="login-submit-btn" class="btn btn-primary btn-sm">உள்நுழை</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Post / Edit Poem Modal -->
+  <div id="composer-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="composer-modal-title">
+    <div class="modal-sheet">
+      <header class="modal-header">
+        <h2 id="composer-modal-title" style="font-size:1.1rem;">புதிய கவிதை பதிவிடு (Post Poem)</h2>
+        <button type="button" id="composer-close" class="icon-btn" aria-label="மூடு">✕</button>
+      </header>
+      <form id="composer-form" class="modal-form">
+        <div class="form-grid">
+          <div class="field">
+            <label for="poem-title-input">கவிதைத் தலைப்பு *</label>
+            <input type="text" id="poem-title-input" required placeholder="எ.கா., மழைக்கால சன்னல்">
+          </div>
+          <div class="field">
+            <label for="poem-image-select">ஓவியம் (விருப்பம்)</label>
+            <select id="poem-image-select">
+              <option value="">ஓவியம் இல்லை</option>
+              <option value="cube.svg">கியூப் வீடு (cube.svg)</option>
+              <option value="train.svg">இரயில் (train.svg)</option>
+              <option value="dog.svg">நாய் (dog.svg)</option>
+              <option value="cash.svg">கல்லாப்பெட்டி (cash.svg)</option>
+              <option value="leaves.svg">இலைகள் (leaves.svg)</option>
+              <option value="shoes.svg">சப்பாத்துகள் (shoes.svg)</option>
+              <option value="car.svg">வாகனம் (car.svg)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="poem-body-input">கவிதை வரிகள் *</label>
+          <textarea id="poem-body-input" rows="9" required placeholder="கவிதையின் வரிகளை இங்கு எழுதுங்கள்..."></textarea>
+        </div>
+        <div id="composer-error" class="error-box" role="alert"></div>
+        <div class="modal-actions" style="justify-content:flex-end;">
+          <button type="button" id="composer-cancel" class="btn btn-secondary btn-sm">ரத்து செய்</button>
+          <button type="submit" id="composer-submit-btn" class="btn btn-primary btn-sm">கவிதையைப் பதிவிடு</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const PER_PAGE = 5;
+      const STORAGE_KEY = 'arjunraj_saved_poems_v1';
+      const PASSCODE_KEY = 'arjunraj_admin_passcode_hash_v1';
+      const SESSION_KEY = 'arjunraj_admin_session_v1';
+      const LOCAL_POEMS_KEY = 'arjunraj_local_poems_v1';
+      const params = new URLSearchParams(location.search);
+
+      let poems = [];
+      let searchTerm = (params.get('q') || '').trim();
+      let currentPage = Math.max(1, parseInt(params.get('page') || '1', 10) || 1);
+      let showSavedOnly = false;
+      let viewMode = 'grid';
+      let verseSize = 'md';
+      let activeIndex = -1;
+      let editingIndex = -1;
+      let pendingDeleteId = null;
+      let savedIds = [];
+      let isAdmin = Boolean(localStorage.getItem(PASSCODE_KEY) && sessionStorage.getItem(SESSION_KEY) === '1');
+
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) savedIds = JSON.parse(raw) || [];
+      } catch (_) {}
+
+      async function hashPasscode(value) {
+        const clean = value.trim();
+        if (window.crypto && crypto.subtle) {
+          const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('arjunraj::' + clean));
+          return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+        }
+        let h = 2166136261;
+        for (let i = 0; i < clean.length; i++) {
+          h ^= clean.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return 'fnv1a_' + (h >>> 0).toString(16);
+      }
+
+      const menuBtn = document.getElementById('menu-toggle');
+      const mobileNav = document.getElementById('mobile-nav');
+      menuBtn.addEventListener('click', () => {
+        const open = mobileNav.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menuBtn.textContent = open ? '✕' : '☰';
+      });
+
+      const adminHeaderBtn = document.getElementById('admin-header-btn');
+      const adminBar = document.getElementById('admin-bar');
+      const adminNotice = document.getElementById('admin-notice');
+      const searchInput = document.getElementById('search-input');
+      const searchClear = document.getElementById('search-clear');
+      const filterAllBtn = document.getElementById('filter-all');
+      const filterSavedBtn = document.getElementById('filter-saved');
+      const viewGridBtn = document.getElementById('view-grid');
+      const viewBookBtn = document.getElementById('view-book');
+      const bookSizeControls = document.getElementById('book-size-controls');
+      const modalSizeControls = document.getElementById('modal-size-controls');
+      const resultCountEl = document.getElementById('result-count');
+      const containerEl = document.getElementById('poems-container');
+      const pagerEl = document.getElementById('pager');
+      const spotlightEl = document.getElementById('featured-spotlight');
+      const totalStatEl = document.getElementById('total-poems-stat');
+
+      const modalEl = document.getElementById('poem-modal');
+      const modalMeta = document.getElementById('modal-meta');
+      const modalArtWrap = document.getElementById('modal-art-wrap');
+      const modalImg = document.getElementById('modal-img');
+      const modalTitle = document.getElementById('modal-title');
+      const modalBody = document.getElementById('modal-poem-body');
+      const modalCounter = document.getElementById('modal-counter');
+      const modalSave = document.getElementById('modal-save');
+      const modalCopy = document.getElementById('modal-copy');
+
+      const loginModal = document.getElementById('login-modal');
+      const loginForm = document.getElementById('login-form');
+      const loginModalTitle = document.getElementById('login-modal-title');
+      const loginDesc = document.getElementById('login-desc');
+      const passcodeLabel = document.getElementById('passcode-label');
+      const passcodeInput = document.getElementById('admin-passcode');
+      const confirmField = document.getElementById('confirm-field');
+      const confirmInput = document.getElementById('admin-passcode-confirm');
+      const loginError = document.getElementById('login-error');
+      const loginSubmitBtn = document.getElementById('login-submit-btn');
+      const resetPasscodeBtn = document.getElementById('reset-passcode-btn');
+
+      const composerModal = document.getElementById('composer-modal');
+      const composerForm = document.getElementById('composer-form');
+      const composerTitle = document.getElementById('composer-modal-title');
+      const titleInput = document.getElementById('poem-title-input');
+      const imageSelect = document.getElementById('poem-image-select');
+      const bodyInput = document.getElementById('poem-body-input');
+      const composerError = document.getElementById('composer-error');
+      const composerSubmitBtn = document.getElementById('composer-submit-btn');
+
+      searchInput.value = searchTerm;
+      searchClear.classList.toggle('visible', Boolean(searchTerm));
+
+      function updateAdminUI() {
+        adminHeaderBtn.textContent = isAdmin ? '+ Post Poem' : 'Admin Login';
+        adminBar.classList.toggle('open', isAdmin);
+      }
+
+      function persistLocalPoems() {
+        try {
+          localStorage.setItem(LOCAL_POEMS_KEY, JSON.stringify(poems));
+        } catch (_) {}
+      }
+
+      function downloadPoemsJson() {
+        const clean = poems.map((p) => {
+          const obj = { title: p.title, body: p.body };
+          if (p.image) obj.image = p.image;
+          if (p.date) obj.date = p.date;
+          return obj;
+        });
+        const blob = new Blob([JSON.stringify(clean, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = '?' + new URLSearchParams(term ? { q: term, page: n } : { page: n }).toString();
-        a.textContent = label;
-        if (cls) a.className = cls;
-        pager.appendChild(a);
-      };
-      if (block > 0) link(first - 1, 'முந்தைய', 'wide');
-      for (let i = first; i <= last; i++) link(i, i, i === page ? 'active' : '');
-      if (last < pages) link(last + 1, 'நெக்ஸ்ட்', 'wide');
-    }
-  });
-</script>
+        a.href = url;
+        a.download = 'poems.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function openLoginModal() {
+        const hasPass = Boolean(localStorage.getItem(PASSCODE_KEY));
+        loginModalTitle.textContent = hasPass ? 'Admin Login · நிர்வாகி உள்நுழைவு' : 'Admin Setup · கடவுச்சொல் அமை';
+        loginDesc.textContent = hasPass
+          ? 'புதிய கவிதைகளைப் பதிவிடவும், திருத்தவும் உங்கள் நிர்வாகி கடவுச்சொல்லை உள்ளிடவும்.'
+          : 'முதல் முறையாக நிர்வாகி கடவுச்சொல்லை உருவாக்கவும். இதன் மூலம் நேரடியாக கவிதைகளைப் பதிவிட்டு poems.json பதிவிறக்கலாம்.';
+        passcodeLabel.textContent = hasPass ? 'கடவுச்சொல் (Passcode)' : 'புதிய கடவுச்சொல் (New Passcode)';
+        confirmField.style.display = hasPass ? 'none' : 'flex';
+        confirmInput.required = !hasPass;
+        resetPasscodeBtn.style.display = hasPass ? 'inline-flex' : 'none';
+        loginSubmitBtn.textContent = hasPass ? 'உள்நுழை' : 'அமைத்து உள்நுழை';
+        passcodeInput.value = '';
+        confirmInput.value = '';
+        loginError.textContent = '';
+        loginError.classList.remove('visible');
+        loginModal.classList.add('open');
+        setTimeout(() => passcodeInput.focus(), 50);
+      }
+
+      function openComposer(idx) {
+        editingIndex = typeof idx === 'number' ? idx : -1;
+        const p = editingIndex >= 0 ? poems[editingIndex] : null;
+        composerTitle.textContent = p ? 'கவிதையைத் திருத்து' : 'புதிய கவிதை பதிவிடு (Post Poem)';
+        composerSubmitBtn.textContent = p ? 'மாற்றங்களைச் சேமி' : 'கவிதையைப் பதிவிடு';
+        titleInput.value = p ? p.title : '';
+        imageSelect.value = p && p.image ? p.image : '';
+        bodyInput.value = p ? p.body : '';
+        composerError.textContent = '';
+        composerError.classList.remove('visible');
+        composerModal.classList.add('open');
+        setTimeout(() => titleInput.focus(), 50);
+      }
+
+      adminHeaderBtn.addEventListener('click', () => {
+        if (isAdmin) openComposer(-1);
+        else openLoginModal();
+      });
+
+      document.getElementById('open-composer-btn').addEventListener('click', () => openComposer(-1));
+      document.getElementById('download-json-btn').addEventListener('click', downloadPoemsJson);
+      document.getElementById('admin-logout-btn').addEventListener('click', () => {
+        sessionStorage.removeItem(SESSION_KEY);
+        isAdmin = false;
+        pendingDeleteId = null;
+        updateAdminUI();
+        renderAll();
+      });
+
+      document.getElementById('login-close').addEventListener('click', () => loginModal.classList.remove('open'));
+      loginModal.addEventListener('click', (e) => { if (e.target === loginModal) loginModal.classList.remove('open'); });
+
+      resetPasscodeBtn.addEventListener('click', () => {
+        localStorage.removeItem(PASSCODE_KEY);
+        sessionStorage.removeItem(SESSION_KEY);
+        isAdmin = false;
+        openLoginModal();
+      });
+
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        loginError.classList.remove('visible');
+        const pass = passcodeInput.value.trim();
+        if (pass.length < 4) {
+          loginError.textContent = 'குறைந்தது 4 எழுத்துகள் கொண்ட கடவுச்சொல்லை உள்ளிடவும்.';
+          loginError.classList.add('visible');
+          return;
+        }
+        const stored = localStorage.getItem(PASSCODE_KEY);
+        const hashed = await hashPasscode(pass);
+        if (!stored) {
+          if (pass !== confirmInput.value.trim()) {
+            loginError.textContent = 'இரு கடவுச்சொற்களும் பொருந்தவில்லை.';
+            loginError.classList.add('visible');
+            return;
+          }
+          localStorage.setItem(PASSCODE_KEY, hashed);
+          sessionStorage.setItem(SESSION_KEY, '1');
+          isAdmin = true;
+          loginModal.classList.remove('open');
+          updateAdminUI();
+          renderAll();
+          openComposer(-1);
+        } else if (hashed === stored) {
+          sessionStorage.setItem(SESSION_KEY, '1');
+          isAdmin = true;
+          loginModal.classList.remove('open');
+          updateAdminUI();
+          renderAll();
+          openComposer(-1);
+        } else {
+          loginError.textContent = 'தவறான கடவுச்சொல். மீண்டும் முயற்சிக்கவும்.';
+          loginError.classList.add('visible');
+        }
+      });
+
+      document.getElementById('composer-close').addEventListener('click', () => composerModal.classList.remove('open'));
+      document.getElementById('composer-cancel').addEventListener('click', () => composerModal.classList.remove('open'));
+      composerModal.addEventListener('click', (e) => { if (e.target === composerModal) composerModal.classList.remove('open'); });
+
+      composerForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const t = titleInput.value.trim();
+        const b = bodyInput.value.replace(/\r\n/g, '\n').trim();
+        const img = imageSelect.value;
+        if (!t || !b) {
+          composerError.textContent = 'கவிதைத் தலைப்பும் வரிகளும் அவசியம்.';
+          composerError.classList.add('visible');
+          return;
+        }
+        if (editingIndex >= 0 && poems[editingIndex]) {
+          poems[editingIndex] = { ...poems[editingIndex], title: t, body: b, image: img };
+          adminNotice.textContent = 'கவிதை புதுப்பிக்கப்பட்டது. GitHub-இல் பதிவேற்ற poems.json பதிவிறக்கவும்.';
+        } else {
+          poems.unshift({ id: 'poem-' + Date.now(), title: t, body: b, image: img });
+          currentPage = 1;
+          showSavedOnly = false;
+          searchTerm = '';
+          searchInput.value = '';
+          searchClear.classList.remove('visible');
+          adminNotice.textContent = 'புதிய கவிதை வெளியிடப்பட்டது. GitHub-இல் பதிவேற்ற poems.json பதிவிறக்கவும்.';
+        }
+        persistLocalPoems();
+        totalStatEl.textContent = poems.length + ' கவிதைகள்';
+        renderSpotlight();
+        renderAll();
+        composerModal.classList.remove('open');
+      });
+
+      function saveBookmarks() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedIds)); } catch (_) {}
+      }
+
+      function toggleBookmark(id) {
+        if (savedIds.includes(id)) savedIds = savedIds.filter((x) => x !== id);
+        else savedIds.push(id);
+        saveBookmarks();
+        renderAll();
+        if (activeIndex >= 0) renderModal();
+      }
+
+      function copyPoem(poem, btnEl) {
+        const text = poem.title + '\n\n' + poem.body + '\n\n— ச. அர்ஜூன்ராச் (arjunshanmugam.in)';
+        if (!navigator.clipboard) return;
+        navigator.clipboard.writeText(text).then(() => {
+          const prev = btnEl.textContent;
+          btnEl.textContent = 'நகலெடுக்கப்பட்டது';
+          setTimeout(() => { btnEl.textContent = prev; }, 2000);
+        }).catch(() => {});
+      }
+
+      function setVerseSize(size) {
+        verseSize = size;
+        [bookSizeControls, modalSizeControls].forEach((group) => {
+          group.querySelectorAll('button').forEach((b) => {
+            b.classList.toggle('active', b.dataset.size === size);
+          });
+        });
+        modalBody.className = 'poem-stanzas size-' + size;
+        if (viewMode === 'book') renderAll();
+      }
+
+      [bookSizeControls, modalSizeControls].forEach((group) => {
+        group.querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', () => setVerseSize(btn.dataset.size));
+        });
+      });
+
+      searchInput.addEventListener('input', () => {
+        searchTerm = searchInput.value.trim();
+        searchClear.classList.toggle('visible', Boolean(searchTerm));
+        currentPage = 1;
+        renderAll();
+      });
+
+      searchClear.addEventListener('click', () => {
+        searchTerm = '';
+        searchInput.value = '';
+        searchClear.classList.remove('visible');
+        currentPage = 1;
+        renderAll();
+        searchInput.focus();
+      });
+
+      filterAllBtn.addEventListener('click', () => { showSavedOnly = false; currentPage = 1; renderAll(); });
+      filterSavedBtn.addEventListener('click', () => { showSavedOnly = true; currentPage = 1; renderAll(); });
+      viewGridBtn.addEventListener('click', () => { viewMode = 'grid'; renderAll(); });
+      viewBookBtn.addEventListener('click', () => { viewMode = 'book'; renderAll(); });
+
+      function openModal(idx) {
+        activeIndex = idx;
+        renderModal();
+        modalEl.classList.add('open');
+      }
+
+      function closeModal() {
+        modalEl.classList.remove('open');
+        activeIndex = -1;
+      }
+
+      function renderModal() {
+        const p = poems[activeIndex];
+        if (!p) return;
+        const num = String(activeIndex + 1).padStart(2, '0');
+        const lines = p.body.split('\n').filter((l) => l.trim()).length;
+        modalMeta.textContent = 'கவிதை ' + num + ' · ' + lines + ' வரிகள்';
+        if (p.image) {
+          modalImg.src = p.image;
+          modalImg.alt = p.title;
+          modalArtWrap.style.display = 'block';
+        } else {
+          modalArtWrap.style.display = 'none';
+        }
+        modalTitle.textContent = p.title;
+        modalBody.textContent = p.body;
+        modalBody.className = 'poem-stanzas size-' + verseSize;
+        modalCounter.textContent = (activeIndex + 1) + ' / ' + poems.length;
+        const isSaved = savedIds.includes(p.id);
+        modalSave.textContent = isSaved ? 'சேமிக்கப்பட்டது' : 'சேமி';
+        modalSave.classList.toggle('saved', isSaved);
+      }
+
+      modalSave.addEventListener('click', () => { if (activeIndex >= 0) toggleBookmark(poems[activeIndex].id); });
+      modalCopy.addEventListener('click', () => { if (activeIndex >= 0) copyPoem(poems[activeIndex], modalCopy); });
+      document.getElementById('modal-close').addEventListener('click', closeModal);
+      document.getElementById('modal-prev').addEventListener('click', () => {
+        if (!poems.length) return;
+        activeIndex = (activeIndex - 1 + poems.length) % poems.length;
+        renderModal();
+      });
+      document.getElementById('modal-next').addEventListener('click', () => {
+        if (!poems.length) return;
+        activeIndex = (activeIndex + 1) % poems.length;
+        renderModal();
+      });
+      modalEl.addEventListener('click', (e) => { if (e.target === modalEl) closeModal(); });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeModal();
+          loginModal.classList.remove('open');
+          composerModal.classList.remove('open');
+        }
+        if (!modalEl.classList.contains('open')) return;
+        if (e.key === 'ArrowLeft') document.getElementById('modal-prev').click();
+        if (e.key === 'ArrowRight') document.getElementById('modal-next').click();
+      });
+
+      function renderSpotlight() {
+        const p = poems[0];
+        if (!p) { spotlightEl.innerHTML = ''; return; }
+        const lines = p.body.split('\n').filter((l) => l.trim());
+        const excerpt = lines.slice(0, 3).join('\n');
+        spotlightEl.innerHTML = '';
+        const card = document.createElement('article');
+        card.className = 'spotlight-card';
+        card.innerHTML =
+          '<div>' +
+            '<div class="spotlight-meta"><span class="accent">சிறப்புக் கவிதை · 01</span><span>தமிழ் கவிதை</span></div>' +
+            (p.image ? '<div class="art-frame"><img alt=""></div>' : '') +
+            '<h2 class="spotlight-title"></h2>' +
+            '<p class="poem-excerpt"></p>' +
+          '</div>' +
+          '<div class="spotlight-footer">' +
+            '<span class="result-count">' + lines.length + ' வரிகள்</span>' +
+            '<button type="button" class="text-action">முழு கவிதையைப் படிக்க →</button>' +
+          '</div>';
+        if (p.image) {
+          const img = card.querySelector('img');
+          img.src = p.image;
+          img.alt = p.title;
+        }
+        card.querySelector('.spotlight-title').textContent = p.title;
+        card.querySelector('.poem-excerpt').textContent = excerpt;
+        card.querySelector('.text-action').addEventListener('click', () => openModal(0));
+        spotlightEl.appendChild(card);
+      }
+
+      function renderAll() {
+        filterAllBtn.textContent = 'அனைத்தும் (' + poems.length + ')';
+        filterSavedBtn.textContent = 'சேமித்தவை (' + savedIds.length + ')';
+        filterAllBtn.classList.toggle('active', !showSavedOnly);
+        filterSavedBtn.classList.toggle('active', showSavedOnly);
+        viewGridBtn.classList.toggle('active', viewMode === 'grid');
+        viewBookBtn.classList.toggle('active', viewMode === 'book');
+        bookSizeControls.style.display = viewMode === 'book' ? 'inline-flex' : 'none';
+
+        const term = searchTerm.toLowerCase();
+        const filtered = poems.filter((p) => {
+          if (showSavedOnly && !savedIds.includes(p.id)) return false;
+          if (!term) return true;
+          return p.title.toLowerCase().includes(term) || p.body.toLowerCase().includes(term);
+        });
+
+        resultCountEl.textContent = filtered.length + ' கவிதைகள் காட்டப்படுகின்றன';
+
+        const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+        if (currentPage > totalPages) currentPage = totalPages;
+        const pageItems = filtered.slice((currentPage - 1) * PER_PAGE, currentPage * PER_PAGE);
+
+        containerEl.innerHTML = '';
+        pagerEl.innerHTML = '';
+
+        if (!filtered.length) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-panel';
+          empty.innerHTML =
+            '<h2>' + (showSavedOnly && !searchTerm ? 'இன்னும் எந்தக் கவிதையும் சேமிக்கப்படவில்லை.' : 'உங்கள் தேடலுக்குப் பொருந்தும் கவிதைகள் இல்லை.') + '</h2>' +
+            '<p class="empty-desc">' + (showSavedOnly && !searchTerm ? 'பிடித்த கவிதைகளை மீண்டும் எளிதாகப் படிக்க சேமிப்புப் பொத்தானை அழுத்தவும்.' : 'வேறு சொல் கொண்டு தேடவும் அல்லது அனைத்து கவிதைகளையும் பார்க்கவும்.') + '</p>' +
+            '<button type="button" class="btn btn-primary btn-sm">அனைத்து கவிதைகளையும் காட்டு</button>';
+          empty.querySelector('button').addEventListener('click', () => {
+            searchTerm = '';
+            searchInput.value = '';
+            searchClear.classList.remove('visible');
+            showSavedOnly = false;
+            currentPage = 1;
+            renderAll();
+          });
+          containerEl.appendChild(empty);
+          return;
+        }
+
+        if (viewMode === 'grid') {
+          const grid = document.createElement('div');
+          grid.className = 'poems-grid';
+          pageItems.forEach((p) => {
+            const origIndex = poems.indexOf(p);
+            const num = String(origIndex + 1).padStart(2, '0');
+            const lines = p.body.split('\n').filter((l) => l.trim());
+            const isSaved = savedIds.includes(p.id);
+            const isConfirmDel = pendingDeleteId === p.id;
+
+            const card = document.createElement('article');
+            card.className = 'poem-card';
+            card.innerHTML =
+              '<div class="poem-card-body">' +
+                '<div class="card-meta-row">' +
+                  '<span>' + num + (p.date ? ' · ' + p.date : ' · தமிழ் கவிதை') + '</span>' +
+                  '<div class="toolbar-group" style="gap:6px;">' +
+                    (isAdmin ? '<button type="button" class="icon-btn edit-btn">திருத்து</button><button type="button" class="icon-btn danger-btn del-btn">' + (isConfirmDel ? 'நீக்கு?' : 'நீக்கு') + '</button>' : '') +
+                    '<button type="button" class="icon-btn save-btn">' + (isSaved ? 'சேமிக்கப்பட்டது' : 'சேமி') + '</button>' +
+                  '</div>' +
+                '</div>' +
+                '<button type="button" class="card-trigger">' +
+                  (p.image ? '<div class="art-frame"><img alt=""></div>' : '') +
+                  '<h3></h3>' +
+                  '<p class="poem-excerpt"></p>' +
+                '</button>' +
+              '</div>' +
+              '<div class="poem-card-footer">' +
+                '<span>' + lines.length + ' வரிகள்</span>' +
+                '<button type="button" class="text-action read-btn">படிக்க →</button>' +
+              '</div>';
+
+            if (p.image) {
+              const img = card.querySelector('img');
+              img.src = p.image;
+              img.alt = p.title;
+            }
+            card.querySelector('h3').textContent = p.title;
+            card.querySelector('.poem-excerpt').textContent = lines.slice(0, 3).join('\n');
+            const saveBtn = card.querySelector('.save-btn');
+            saveBtn.classList.toggle('saved', isSaved);
+            saveBtn.addEventListener('click', () => toggleBookmark(p.id));
+            if (isAdmin) {
+              card.querySelector('.edit-btn').addEventListener('click', () => openComposer(origIndex));
+              card.querySelector('.del-btn').addEventListener('click', () => {
+                if (pendingDeleteId === p.id) {
+                  poems = poems.filter((item) => item.id !== p.id);
+                  pendingDeleteId = null;
+                  persistLocalPoems();
+                  totalStatEl.textContent = poems.length + ' கவிதைகள்';
+                  adminNotice.textContent = 'கவிதை நீக்கப்பட்டது. GitHub-இல் புதுப்பிக்க poems.json பதிவிறக்கவும்.';
+                  renderSpotlight();
+                  renderAll();
+                } else {
+                  pendingDeleteId = p.id;
+                  renderAll();
+                }
+              });
+            }
+            card.querySelector('.card-trigger').addEventListener('click', () => openModal(origIndex));
+            card.querySelector('.read-btn').addEventListener('click', () => openModal(origIndex));
+            grid.appendChild(card);
+          });
+          containerEl.appendChild(grid);
+        } else {
+          const list = document.createElement('div');
+          list.className = 'book-list';
+          pageItems.forEach((p) => {
+            const origIndex = poems.indexOf(p);
+            const num = String(origIndex + 1).padStart(2, '0');
+            const isSaved = savedIds.includes(p.id);
+
+            const art = document.createElement('article');
+            art.className = 'book-entry';
+            art.innerHTML =
+              '<div class="book-entry-top">' +
+                '<span>கவிதை ' + num + (p.date ? ' · ' + p.date : '') + '</span>' +
+                '<div class="toolbar-group">' +
+                  (isAdmin ? '<button type="button" class="icon-btn edit-btn">திருத்து</button>' : '') +
+                  '<button type="button" class="icon-btn save-btn">' + (isSaved ? 'சேமிக்கப்பட்டது' : 'சேமி') + '</button>' +
+                  '<button type="button" class="icon-btn copy-btn">நகலெடு</button>' +
+                '</div>' +
+              '</div>' +
+              (p.image ? '<div class="art-frame book-art"><img alt=""></div>' : '') +
+              '<h3></h3>' +
+              '<div class="poem-stanzas size-' + verseSize + '"></div>' +
+              '<div class="entry-divider" aria-hidden="true"></div>';
+
+            if (p.image) {
+              const img = art.querySelector('img');
+              img.src = p.image;
+              img.alt = p.title;
+            }
+            art.querySelector('h3').textContent = p.title;
+            art.querySelector('.poem-stanzas').textContent = p.body;
+            const saveBtn = art.querySelector('.save-btn');
+            saveBtn.classList.toggle('saved', isSaved);
+            saveBtn.addEventListener('click', () => toggleBookmark(p.id));
+            if (isAdmin) art.querySelector('.edit-btn').addEventListener('click', () => openComposer(origIndex));
+            const copyBtn = art.querySelector('.copy-btn');
+            copyBtn.addEventListener('click', () => copyPoem(p, copyBtn));
+            list.appendChild(art);
+          });
+          containerEl.appendChild(list);
+        }
+
+        if (totalPages > 1) {
+          const prev = document.createElement('button');
+          prev.type = 'button';
+          prev.textContent = 'முந்தைய';
+          prev.disabled = currentPage <= 1;
+          prev.addEventListener('click', () => {
+            currentPage = Math.max(1, currentPage - 1);
+            renderAll();
+            document.getElementById('poems-archive').scrollIntoView({ behavior: 'smooth' });
+          });
+          pagerEl.appendChild(prev);
+
+          for (let i = 1; i <= totalPages; i++) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = String(i);
+            if (i === currentPage) b.classList.add('active');
+            b.addEventListener('click', () => {
+              currentPage = i;
+              renderAll();
+              document.getElementById('poems-archive').scrollIntoView({ behavior: 'smooth' });
+            });
+            pagerEl.appendChild(b);
+          }
+
+          const next = document.createElement('button');
+          next.type = 'button';
+          next.textContent = 'அடுத்து';
+          next.disabled = currentPage >= totalPages;
+          next.addEventListener('click', () => {
+            currentPage = Math.min(totalPages, currentPage + 1);
+            renderAll();
+            document.getElementById('poems-archive').scrollIntoView({ behavior: 'smooth' });
+          });
+          pagerEl.appendChild(next);
+        }
+      }
+
+      updateAdminUI();
+
+      fetch('poems.json?v=' + Date.now(), { cache: 'no-store' })
+        .then((r) => r.json())
+        .then((data) => {
+          const remote = (Array.isArray(data) ? data : []).map((item, idx) => ({
+            ...item,
+            id: item.id || ('poem-' + (idx + 1) + '-' + (item.title || '')),
+          }));
+          try {
+            const localRaw = localStorage.getItem(LOCAL_POEMS_KEY);
+            const localParsed = localRaw ? JSON.parse(localRaw) : null;
+            poems = Array.isArray(localParsed) && localParsed.length ? localParsed : remote;
+          } catch (_) {
+            poems = remote;
+          }
+          totalStatEl.textContent = poems.length + ' கவிதைகள்';
+          renderSpotlight();
+          renderAll();
+        })
+        .catch(() => {
+          containerEl.innerHTML = '<div class="empty-panel"><p class="empty-desc">poems.json கோப்பை ஏற்ற முடியவில்லை.</p></div>';
+        });
+    })();
+  </script>
 </body>
 </html>
